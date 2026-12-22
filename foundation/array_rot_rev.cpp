@@ -3,7 +3,7 @@
 
 using namespace std;
 
-int rotclk(vector<int> &,int);
+void rotclk(vector<int> &,int);
 
 int main()
 {
@@ -26,6 +26,8 @@ int main()
 	cout<<"enter number of rotations\n";
 	int rot{};
 	
+	cin>>rot;
+	
 	rotclk(arr,rot);
 	
 	for(auto ele : arr)
@@ -36,10 +38,51 @@ int main()
 	return 0;
 }
 
-int rotclk(vector<int> &arr,int rot)
+void rotclk(vector<int> &arr,int rot)
 {
-
+	int n = arr.size();
+	
+	if(n==0)
+	{
+		return;
+	}
+	
+	rot = rot % n;
+	
+	//reverse last rot elements
+	
+	for(int i = n-rot,j= n-1;i<j;i++,j--)
+	{
+		int temp = arr[i];
+		arr[i] = arr[j];
+		arr[j] = temp;
+	}
+	
+	
+	//reverese n-rot elements 
+	
+	for(int i = 0,j = n-rot-1; i<j;i++,j--)
+	{
+		int temp = arr[i];
+		arr[i] = arr[j];
+		arr[j] = temp;
+	}
+	
+	
+	//reverse entire array
+	
+	for(int i=0,j=n-1;i<j;i++,j--)
+	{
+		int temp = arr[i];
+		arr[i] = arr[j];
+		arr[j] = temp;
+	}
+	
+	
 }
+	
+	
+
 
 
 	
