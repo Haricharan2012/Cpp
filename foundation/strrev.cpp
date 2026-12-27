@@ -1,5 +1,7 @@
 #include<iostream>
-#include<string.h>
+#include<string>
+
+string reverseString(string &);
 
 using namespace std;
 
@@ -13,12 +15,31 @@ int main()
 	
 	cin>>str;
 	
-	string rev = strrev(str.c_str(str));
+	cout<<"\""<<reverseString(str)<<"\"";
 	
-	cout<<"reverse of the string is "<<rev<<endl;
+	return 0;
 	
 }
+
+string reverseString(string &str)
+{
+	//base case 
 	
+	if(s.empty())
+	{
+		return "";
+	}
+	
+	
+	//recur for the remaining string
+	
+	string remaining = str.substr(1);
+	
+	
+	//append first character after recursion
+	
+	return reverseString(remaining)+str[0];
+}
 	
 	
 	
