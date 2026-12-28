@@ -1,19 +1,21 @@
-#include<iostream>
-#include<string>
-
-string reverseString(string &);
+#include <iostream>
+#include <string>
 
 using namespace std;
 
+string reverseString(string &);
+
+
+
 int main()
 {
-	cout<<"program to reverse a string using c string funcs\n";
+	cout<<"program to reverse a string\n";
 	
 	cout<<"enter a string\n";
 	
 	string str{};
 	
-	cin>>str;
+	getline(cin,str);
 	
 	cout<<"\""<<reverseString(str)<<"\"";
 	
@@ -25,7 +27,7 @@ string reverseString(string &str)
 {
 	//base case 
 	
-	if(s.empty())
+	if(str.empty())
 	{
 		return "";
 	}
@@ -38,6 +40,7 @@ string reverseString(string &str)
 	
 	//append first character after recursion
 	
+	//return(remaining);
 	return reverseString(remaining)+str[0];
 }
 	
