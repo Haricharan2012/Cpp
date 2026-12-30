@@ -6,7 +6,6 @@ using namespace std;
 string reverseString(string &);
 
 
-
 int main()
 {
 	cout<<"program to reverse a string\n";
